@@ -1,0 +1,30 @@
+spring:
+  application:
+    name: jarvis-backend
+  ai:
+    openai:
+      api-key: ${OPENAI_API_KEY:local-placeholder-not-a-real-key}
+      chat:
+        options:
+          model: ${OPENAI_MODEL:gpt-5.4-mini}
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/jarvis}
+    username: ${DB_USERNAME:jarvis}
+    password: ${DB_PASSWORD:jarvis_dev}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+  flyway:
+    enabled: true
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      probes:
+        enabled: true
+server:
+  shutdown: graceful

@@ -1,0 +1,24 @@
+# Local project briefs
+/jarvis_plan.md
+/jarvis_codex_prompt.md
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# Backend
+backend/target/
+
+# Mobile
+mobile/node_modules/
+mobile/.expo/
+mobile/android/
+mobile/ios/
+mobile/dist/
+
+# Editor and operating system files
+.DS_Store
+.idea/
+.vscode/
+*.log
