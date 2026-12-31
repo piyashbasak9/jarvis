@@ -33,9 +33,22 @@ public class SecurityConfig {
     }
 
     @Bean SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
-        return http.csrf(csrf -> csrf.disable(
-                )).authorizeHttpRequests(auth -> auth .requestMatchers("/api/v1/auth/**",
-                "/api/v1/health",
-                "/actuator/health/**").permitAll() .anyRequest().authenticated()) .oauth2ResourceServer(oauth -> oauth.jwt(Customizer.withDefaults())).build();
+        return http.csrf(csrf -> csrf.disable())
+                .authorizeHttpRequests(auth -> auth.requestMatchers(
+                        "/",
+                        "/login",
+                        "/css/**",
+                        "/js/**",
+                        "/img/**",
+                        "/webjars/**",
+                        "/manifest.webmanifest",
+                        "/favicon.ico",
+                        "/error",
+                        "/api/v1/auth/**",
+                        "/api/v1/health",
+                        "/actuator/health/**").permitAll()
+                        .anyRequest().authenticated())
+                .oauth2ResourceServer(oauth -> oauth.jwt(Customizer.withDefaults()))
+                .build();
     }
 }

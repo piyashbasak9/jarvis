@@ -6,7 +6,7 @@ The web presentation lives inside the existing Spring Boot application under `co
 
 ## Current implementation
 
-The web layer contains a responsive layout, navigation, dashboard, account, ledger and chat templates, shared fragments, local styles and scripts, a money and date formatter, a transaction form, and a presentation adapter that calls the existing domain services. The development profile defines a sample dashboard at `/web-preview`. The existing application access rules currently prevent a normal browser from opening it.
+The web layer contains a responsive layout, navigation, dashboard, account, ledger and chat templates, shared fragments, local styles and scripts, a money and date formatter, a transaction form, and a presentation adapter that calls the existing domain services. `/` and `/login` serve a public sign-in page; browser-based Google authentication is not configured, so users must currently sign in through the mobile app. The development profile defines a sample dashboard at `/web-preview`.
 
 The actual backend currently has `AgentService`, `AccountService`, `TransactionService` and `DashboardService`. The brief refers to `AgentOrchestrator`, action cards, streaming, wealth services, memory, settings and export features that are not present in the repository. The current transaction service supports creation, listing and deletion but has no edit or filtered export operation. The dashboard exposes a basic overview without category trends or budgets.
 
@@ -20,4 +20,4 @@ The full ledger forms, chat submission routes, wealth pages, settings, streaming
 
 The backend compiled and seven Maven tests passed, including a dashboard template rendering test. The pinned WebJar assets were found in their resolved JARs. A temporary PostgreSQL 16 instance was used to start the application successfully after aligning fixed-width column mappings with the existing schema.
 
-The preview request returned HTTP 401 under the existing application access rules. Browser rendering and the requested authenticated web flows remain unverified. Responsive layout checks at the requested viewport widths are still outstanding.
+Web MVC tests confirm that `/` and `/login` render the public sign-in page and that the local CSS asset can be loaded without authentication. Browser sign-in and authenticated web flows remain unimplemented. Responsive layout checks at the requested viewport widths are still outstanding.

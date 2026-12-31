@@ -1,5 +1,6 @@
 package com.jarvis.web.view;
 
+import com.jarvis.config.SecurityConfig;
 import com.jarvis.dashboard.DashboardService;
 import com.jarvis.transaction.TransactionDtos;
 import com.jarvis.web.common.FormatHelper;
@@ -11,10 +12,14 @@ import java.util.Map;
 import java.util.UUID;
 import nz.net.ultraq.thymeleaf.layoutdialect.LayoutDialect;
 import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
+import org.springframework.context.annotation.Import;
 import org.springframework.context.support.StaticApplicationContext;
 import org.springframework.mock.web.MockHttpServletRequest;
 import org.springframework.mock.web.MockHttpServletResponse;
 import org.springframework.mock.web.MockServletContext;
+import org.springframework.test.web.servlet.MockMvc;
 import org.thymeleaf.context.WebContext;
 import org.thymeleaf.spring6.SpringTemplateEngine;
 import org.thymeleaf.spring6.expression.ThymeleafEvaluationContext;
@@ -22,8 +27,28 @@ import org.thymeleaf.templateresolver.ClassLoaderTemplateResolver;
 import org.thymeleaf.web.servlet.JakartaServletWebApplication;
 
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
+@WebMvcTest(LoginPageController.class)
+@Import(SecurityConfig.class)
 class WebTemplateTest {
+    @Autowired
+    private MockMvc mockMvc;
+
+    @Test
+    void servesLoginPageAtRootAndLoginPathWithoutAuthentication() throws Exception {
+        mockMvc.perform(get("/"))
+                .andExpect(status().isOk())
+                .andExpect(content().string(org.hamcrest.Matchers.containsString("Welcome to Jarvis")));
+        mockMvc.perform(get("/login"))
+                .andExpect(status().isOk())
+                .andExpect(content().string(org.hamcrest.Matchers.containsString("Welcome to Jarvis")));
+        mockMvc.perform(get("/css/jarvis.css"))
+                .andExpect(status().isOk());
+    }
+
     @Test
     void rendersDashboardWithRecentActivity() {
         var transaction = new TransactionDtos.Response(

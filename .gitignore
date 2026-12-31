@@ -24,3 +24,6 @@ mobile/dist/
 *.log
 
 /jarvis_web_thymeleaf_prompt.md
+
+# Local Maven distribution
+/.tools/

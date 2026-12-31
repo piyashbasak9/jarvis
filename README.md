@@ -9,6 +9,10 @@ Jarvis is a chat-first personal finance app for tracking accounts, transactions 
 - Docker with Compose
 - Android Studio or Xcode for native builds; EAS CLI for cloud development builds
 
+## Run with one command
+
+From the project root, run `./run.sh`. The script loads `.env`, locates or downloads Maven, and starts Spring Boot in the dev profile. PostgreSQL must already be running and the database settings in `.env` must match it. Java 21 or newer is required.
+
 ## Start the backend
 
 1. Review `.env` and set a local PostgreSQL password. If the file does not exist, copy `.env.example` to `.env` first.
