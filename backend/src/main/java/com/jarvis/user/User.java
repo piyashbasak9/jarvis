@@ -1,5 +1,7 @@
 package com.jarvis.user;
 
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.type.SqlTypes;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
@@ -27,6 +29,7 @@ public class User {
     private String avatarUrl;
 
     @Column(name = "base_currency", nullable = false)
+    @JdbcTypeCode(SqlTypes.CHAR)
     private String baseCurrency = "BDT";
 
     @Column(nullable = false)

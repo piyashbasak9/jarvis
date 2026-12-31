@@ -20,6 +20,9 @@ services:
       DB_URL: jdbc:postgresql://postgres:5432/${POSTGRES_DB:-jarvis}
       DB_USERNAME: ${POSTGRES_USER:-jarvis}
       DB_PASSWORD: ${POSTGRES_PASSWORD:-jarvis_dev}
+      OPENAI_BASE_URL: ${OPENAI_BASE_URL:-https://api.openai.com}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-local-placeholder-not-a-real-key}
+      OPENAI_MODEL: ${OPENAI_MODEL:-gpt-5.4-mini}
     ports:
       - "8080:8080"
     depends_on:

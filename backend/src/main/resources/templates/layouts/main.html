@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en" data-bs-theme="dark" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#070b12">
+  <link rel="manifest" th:href="@{/manifest.webmanifest}">
+  <link rel="icon" th:href="@{/img/logo.svg}" type="image/svg+xml">
+  <title layout:title-pattern="$CONTENT_TITLE · Jarvis">Jarvis</title>
+  <link rel="stylesheet" th:href="@{/webjars/bootstrap/5.3.3/css/bootstrap.min.css}">
+  <link rel="stylesheet" th:href="@{/webjars/bootstrap-icons/1.13.1/font/bootstrap-icons.css}">
+  <link rel="stylesheet" th:href="@{/css/jarvis.css}">
+  <script defer th:src="@{/webjars/htmx.org/2.0.4/dist/htmx.min.js}"></script>
+  <script defer th:src="@{/webjars/htmx-ext-sse/2.2.4/dist/sse.js}"></script>
+  <script defer th:src="@{/webjars/alpinejs/3.14.9/dist/cdn.min.js}"></script>
+  <script defer th:src="@{/webjars/chart.js/4.4.8/dist/chart.umd.js}"></script>
+  <script defer th:src="@{/webjars/bootstrap/5.3.3/js/bootstrap.bundle.min.js}"></script>
+  <script defer th:src="@{/js/app.js}"></script>
+  <script defer th:src="@{/js/charts.js}"></script>
+  <script defer th:src="@{/js/chat.js}"></script>
+</head>
+<body>
+  <header class="jarvis-topbar">
+    <button class="btn btn-outline-secondary d-lg-none" type="button"
+            data-bs-toggle="offcanvas" data-bs-target="#mobileSidebar"
+            aria-label="Open navigation">
+      <i class="bi bi-list" aria-hidden="true"></i>
+    </button>
+    <a class="jarvis-brand" th:href="@{/dashboard}">
+      <span class="brand-mark">J</span><span>JARVIS</span>
+    </a>
+    <div class="ms-auto d-flex align-items-center gap-2">
+      <a class="btn btn-primary" th:href="@{/chat}">
+        <i class="bi bi-chat-dots" aria-hidden="true"></i> Ask Jarvis
+      </a>
+      <button class="btn btn-outline-secondary" type="button" data-theme-toggle
+              aria-label="Toggle light or dark theme">
+        <i class="bi bi-circle-half" aria-hidden="true"></i>
+      </button>
+    </div>
+  </header>
+
+  <aside class="jarvis-sidebar d-none d-lg-block">
+    <nav th:replace="~{fragments/navigation :: navigation}"></nav>
+  </aside>
+  <div class="offcanvas offcanvas-start" tabindex="-1" id="mobileSidebar"
+       aria-labelledby="mobileSidebarTitle">
+    <div class="offcanvas-header">
+      <h2 class="offcanvas-title h5" id="mobileSidebarTitle">Navigation</h2>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas"
+              aria-label="Close navigation"></button>
+    </div>
+    <div class="offcanvas-body">
+      <nav th:replace="~{fragments/navigation :: navigation}"></nav>
+    </div>
+  </div>
+
+  <main class="jarvis-main" id="main-content">
+    <div class="toast-area" aria-live="polite">
+      <div class="alert alert-success" th:if="${success}" th:text="${success}"></div>
+    </div>
+    <div class="htmx-indicator loading-bar" aria-label="Loading"></div>
+    <div layout:fragment="content"></div>
+  </main>
+
+  <nav class="bottom-nav d-lg-none" aria-label="Quick navigation">
+    <a th:href="@{/dashboard}"><i class="bi bi-house" aria-hidden="true"></i><span>Home</span></a>
+    <a th:href="@{/transactions}"><i class="bi bi-arrow-left-right" aria-hidden="true"></i><span>Ledger</span></a>
+    <a th:href="@{/chat}"><i class="bi bi-chat-dots" aria-hidden="true"></i><span>Chat</span></a>
+    <a th:href="@{/investments}"><i class="bi bi-graph-up" aria-hidden="true"></i><span>Invest</span></a>
+    <button type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileSidebar">
+      <i class="bi bi-three-dots" aria-hidden="true"></i><span>More</span>
+    </button>
+  </nav>
+</body>
+</html>

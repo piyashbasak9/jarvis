@@ -22,3 +22,5 @@ mobile/dist/
 .idea/
 .vscode/
 *.log
+
+/jarvis_web_thymeleaf_prompt.md

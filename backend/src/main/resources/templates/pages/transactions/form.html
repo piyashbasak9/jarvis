@@ -1,0 +1,60 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layouts/main}">
+<head><title>New transaction</title></head>
+<body>
+<section layout:fragment="content">
+  <div class="page-heading"><h1>New transaction</h1></div>
+  <form class="jarvis-card form-stack" method="post" th:action="@{/transactions}" th:object="${transactionForm}">
+    <div th:replace="~{fragments/components :: formErrors}"></div>
+    <div>
+      <label class="form-label" for="type">Type</label>
+      <select class="form-select" id="type" th:field="*{type}">
+        <option value="EXPENSE">Expense</option>
+        <option value="INCOME">Income</option>
+        <option value="TRANSFER">Transfer</option>
+      </select>
+    </div>
+    <div>
+      <label class="form-label" for="amount">Amount</label>
+      <input class="form-control" id="amount" type="number" min="0.01" step="0.01" th:field="*{amount}">
+      <div class="invalid-feedback d-block" th:errors="*{amount}"></div>
+    </div>
+    <div>
+      <label class="form-label" for="accountId">Account</label>
+      <select class="form-select" id="accountId" th:field="*{accountId}">
+        <option value="">Choose an account</option>
+        <option th:each="account : ${accounts}" th:value="${account.id}" th:text="${account.name}"></option>
+      </select>
+    </div>
+    <div>
+      <label class="form-label" for="toAccountId">Transfer to</label>
+      <select class="form-select" id="toAccountId" th:field="*{toAccountId}">
+        <option value="">Choose a destination</option>
+        <option th:each="account : ${accounts}" th:value="${account.id}" th:text="${account.name}"></option>
+      </select>
+    </div>
+    <div>
+      <label class="form-label" for="categoryId">Category</label>
+      <select class="form-select" id="categoryId" th:field="*{categoryId}">
+        <option value="">No category</option>
+        <option th:each="category : ${categories}" th:value="${category.id}" th:text="${category.name}"></option>
+      </select>
+    </div>
+    <div>
+      <label class="form-label" for="occurredAt">Date and time</label>
+      <input class="form-control" id="occurredAt" type="datetime-local" th:field="*{occurredAt}">
+    </div>
+    <div>
+      <label class="form-label" for="payee">Payee</label>
+      <input class="form-control" id="payee" th:field="*{payee}">
+    </div>
+    <div>
+      <label class="form-label" for="note">Note</label>
+      <textarea class="form-control" id="note" rows="3" th:field="*{note}"></textarea>
+    </div>
+    <button class="btn btn-primary" type="submit">Save transaction</button>
+  </form>
+</section>
+</body>
+</html>

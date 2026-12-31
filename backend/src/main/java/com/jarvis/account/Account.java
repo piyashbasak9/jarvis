@@ -1,5 +1,7 @@
 package com.jarvis.account;
 
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.type.SqlTypes;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
@@ -26,9 +28,11 @@ public class Account {
     private String institution;
 
     @Column(name = "account_number_last4")
+    @JdbcTypeCode(SqlTypes.CHAR)
     private String accountNumberLast4;
 
     @Column(nullable = false)
+    @JdbcTypeCode(SqlTypes.CHAR)
     private String currency;
 
     @Column(name = "opening_balance", nullable = false, precision = 19, scale = 2)

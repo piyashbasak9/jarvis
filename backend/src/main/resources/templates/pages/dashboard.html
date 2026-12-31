@@ -1,0 +1,66 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layouts/main}">
+<head><title>Dashboard</title></head>
+<body>
+<section layout:fragment="content">
+  <div class="page-heading">
+    <div>
+      <p class="eyebrow" th:text="#{dashboard.eyebrow}">Personal finance</p>
+      <h1 th:text="#{dashboard.title}">Dashboard</h1>
+    </div>
+    <a class="btn btn-outline-primary" th:href="@{/transactions/new}">Add transaction</a>
+  </div>
+
+  <div th:if="${overview != null}" class="dashboard-grid">
+    <article class="jarvis-card net-worth">
+      <p class="eyebrow">Net worth</p>
+      <div class="display-5 accent" th:text="${@fmt.money(overview.netWorth, overview.currency)}"></div>
+    </article>
+    <article class="jarvis-card">
+      <p class="eyebrow">Today's spending</p>
+      <div class="h3 accent" th:text="${@fmt.money(overview.todaySpend, overview.currency)}"></div>
+    </article>
+    <article class="jarvis-card">
+      <h2 class="h5">This month</h2>
+      <dl class="summary-list">
+        <dt>Income</dt><dd th:text="${@fmt.money(overview.monthIncome, overview.currency)}"></dd>
+        <dt>Expenses</dt><dd th:text="${@fmt.money(overview.monthExpense, overview.currency)}"></dd>
+        <dt>Savings rate</dt><dd th:text="|${overview.savingsRatePercent}%|"></dd>
+      </dl>
+    </article>
+    <article class="jarvis-card">
+      <h2 class="h5">Account balances</h2>
+      <dl class="summary-list">
+        <th:block th:each="entry : ${overview.balancesByType}">
+          <dt th:text="${entry.key}"></dt>
+          <dd th:text="${@fmt.money(entry.value, overview.currency)}"></dd>
+        </th:block>
+      </dl>
+    </article>
+    <article class="jarvis-card">
+      <h2 class="h5">Income and expenses</h2>
+      <div class="chart-wrap">
+        <canvas data-month-chart th:attr="data-income=${overview.monthIncome},data-expense=${overview.monthExpense}"
+                role="img" aria-label="Monthly income and expenses"></canvas>
+      </div>
+    </article>
+    <article class="jarvis-card wide-card">
+      <div class="d-flex justify-content-between align-items-center">
+        <h2 class="h5">Recent activity</h2>
+        <a th:href="@{/transactions}">View ledger</a>
+      </div>
+      <th:block th:each="tx : ${overview.recentTransactions}">
+        <div th:replace="~{fragments/components :: transactionRow(${tx}, ${timezone})}"></div>
+      </th:block>
+      <p class="text-body-secondary" th:if="${#lists.isEmpty(overview.recentTransactions)}">
+        No transactions yet.
+      </p>
+    </article>
+  </div>
+  <th:block th:if="${overview == null}">
+    <div th:replace="~{fragments/components :: emptyState('No overview available', 'Your financial overview will appear here.')}"></div>
+  </th:block>
+</section>
+</body>
+</html>

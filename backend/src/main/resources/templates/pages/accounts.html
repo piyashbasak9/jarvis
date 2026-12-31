@@ -1,0 +1,18 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layouts/main}">
+<head><title>Accounts</title></head>
+<body>
+<section layout:fragment="content">
+  <div class="page-heading"><div><p class="eyebrow">Balances</p><h1 th:text="#{accounts.title}">Accounts</h1></div></div>
+  <div class="card-grid" th:if="${accounts != null and !#lists.isEmpty(accounts)}">
+    <th:block th:each="account : ${accounts}">
+      <article th:replace="~{fragments/components :: accountCard(${account})}"></article>
+    </th:block>
+  </div>
+  <th:block th:if="${accounts == null or #lists.isEmpty(accounts)}">
+    <div th:replace="~{fragments/components :: emptyState('No accounts yet', 'Tell Jarvis about your first account.')}"></div>
+  </th:block>
+</section>
+</body>
+</html>

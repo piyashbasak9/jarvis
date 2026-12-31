@@ -11,7 +11,7 @@ Jarvis is a chat-first personal finance app for tracking accounts, transactions 
 
 ## Start the backend
 
-1. Copy `.env.example` to `.env` and set a local PostgreSQL password.
+1. Review `.env` and set a local PostgreSQL password. If the file does not exist, copy `.env.example` to `.env` first.
 2. Start the database and backend: `docker compose up --build`.
 3. Check `http://localhost:8080/actuator/health` or `http://localhost:8080/api/v1/health`.
 
@@ -36,8 +36,16 @@ Create an OAuth consent screen and OAuth client IDs for Web, Android, and iOS. T
 
 ## OpenAI setup (M4)
 
-Create an OpenAI API key and set `OPENAI_API_KEY`. `OPENAI_MODEL` selects a tool-calling model; the backend default is configurable when the agent integration lands.
+Set `OPENAI_BASE_URL`, `OPENAI_API_KEY`, and `OPENAI_MODEL` in `.env` to use an OpenAI-compatible service. Spring AI appends `/v1/chat/completions` to the base URL, so use the server address without the trailing `/v1`. Docker Compose passes these values to the backend. For a direct Maven run, export them in the shell first.
+
+The configured model must support tool calling for Jarvis to record transactions through chat.
 
 ## Tests
 
 Backend tests: `cd backend && mvn test`. Mobile type check: `cd mobile && npm run typecheck`. Agent evaluations will be documented when M4 is implemented.
+
+## Web presentation
+
+The backend includes a Thymeleaf presentation layer and a development dashboard preview. See [docs/web.md](docs/web.md) for the current scope and remaining integration work.
+
+With PostgreSQL and Maven available, run `cd backend && mvn spring-boot:run -Dspring-boot.run.profiles=dev`. The sample layout is at `http://localhost:8080/web-preview` when accessible through the application.

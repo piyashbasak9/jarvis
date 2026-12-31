@@ -305,3 +305,11 @@ Every tool gets the userId from a request-scoped context. **The userId is never 
 - **M7 — Optional extras:** voice input (record audio → `POST /chat/voice` → OpenAI transcription → same pipeline), receipt photo scanning with a vision model (pre-fills an expense for confirmation), monthly AI insight report, push notifications (Expo Notifications) for bill reminders and budget overruns, SMS/bank-statement CSV import.
 
 Start with **M0** now.
+
+## Web presentation conventions
+
+- Keep Thymeleaf templates under `backend/src/main/resources/templates` and static assets under `static`.
+- Keep page controllers thin and call the existing domain services for financial calculations.
+- Use shared fragments for repeated page elements and return fragments for HTMX updates.
+- Render user and assistant text with escaped Thymeleaf expressions.
+- Document differences between the web brief and the existing services in `docs/web.md`.

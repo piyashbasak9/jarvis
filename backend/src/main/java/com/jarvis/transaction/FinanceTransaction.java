@@ -1,5 +1,7 @@
 package com.jarvis.transaction;
 
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.type.SqlTypes;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
@@ -24,6 +26,7 @@ public class FinanceTransaction {
     private BigDecimal amount;
 
     @Column(nullable = false)
+    @JdbcTypeCode(SqlTypes.CHAR)
     private String currency;
 
     @Column(name = "account_id", nullable = false)

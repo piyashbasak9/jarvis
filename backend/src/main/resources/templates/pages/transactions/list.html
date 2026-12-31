@@ -1,0 +1,30 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layouts/main}">
+<head><title>Transactions</title></head>
+<body>
+<section layout:fragment="content">
+  <div class="page-heading">
+    <div><p class="eyebrow">Ledger</p><h1 th:text="#{transactions.title}">Transactions</h1></div>
+    <a class="btn btn-primary" th:href="@{/transactions/new}">Add transaction</a>
+  </div>
+  <form class="jarvis-card filter-form" method="get" th:action="@{/transactions}">
+    <div>
+      <label class="form-label" for="from">From</label>
+      <input class="form-control" id="from" name="from" type="date" th:value="${from}">
+    </div>
+    <div>
+      <label class="form-label" for="to">To</label>
+      <input class="form-control" id="to" name="to" type="date" th:value="${to}">
+    </div>
+    <button class="btn btn-outline-primary" type="submit">Filter</button>
+  </form>
+  <div class="jarvis-card mt-3" th:if="${transactionPage != null}">
+    <th:block th:each="tx : ${transactionPage.content}">
+      <div th:replace="~{fragments/components :: transactionRow(${tx}, ${timezone})}"></div>
+    </th:block>
+    <p class="text-body-secondary" th:if="${transactionPage.empty}">No matching transactions.</p>
+  </div>
+</section>
+</body>
+</html>

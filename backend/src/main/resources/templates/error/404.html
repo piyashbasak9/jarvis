@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layouts/auth}">
+<head><title>Error 404</title></head>
+<body>
+<section layout:fragment="content">
+  <p class="eyebrow">Jarvis</p>
+  <h1 class="h3">Error 404</h1>
+  <p class="text-body-secondary">This page could not be displayed.</p>
+  <a class="btn btn-primary" th:href="@{/dashboard}">Go to dashboard</a>
+</section>
+</body>
+</html>

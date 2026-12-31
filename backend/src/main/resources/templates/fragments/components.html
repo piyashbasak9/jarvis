@@ -1,0 +1,44 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+  <span th:fragment="money(amount, currency)" th:text="${@fmt.money(amount, currency)}"></span>
+
+  <div th:fragment="emptyState(title, description)" class="empty-state">
+    <i class="bi bi-inbox" aria-hidden="true"></i>
+    <h2 class="h5" th:text="${title}"></h2>
+    <p class="text-body-secondary" th:text="${description}"></p>
+    <a class="btn btn-outline-primary" th:href="@{/chat}">Ask Jarvis</a>
+  </div>
+
+  <article th:fragment="accountCard(account)" class="jarvis-card">
+    <div class="d-flex justify-content-between align-items-start gap-2">
+      <div>
+        <h3 class="h5" th:text="${account.name}"></h3>
+        <p class="text-body-secondary mb-2" th:text="${account.type}"></p>
+      </div>
+      <i class="bi bi-bank accent" aria-hidden="true"></i>
+    </div>
+    <div class="h4 accent mb-0" th:replace="~{fragments/components :: money(${account.currentBalance}, ${account.currency})}"></div>
+  </article>
+
+  <div th:fragment="transactionRow(tx, timezone)" class="ledger-row">
+    <div>
+      <strong th:text="${tx.payee != null ? tx.payee : tx.type}"></strong>
+      <div class="small text-body-secondary" th:text="${@fmt.date(tx.occurredAt, timezone)}"></div>
+    </div>
+    <span class="ledger-type" th:text="${tx.type}"></span>
+    <strong th:replace="~{fragments/components :: money(${tx.amount}, ${tx.currency})}"></strong>
+  </div>
+
+  <section th:fragment="chartCard(title, chartId)" class="jarvis-card">
+    <h2 class="h5" th:text="${title}"></h2>
+    <div class="chart-wrap"><canvas th:id="${chartId}" role="img" th:aria-label="${title}"></canvas></div>
+  </section>
+
+  <div th:fragment="formErrors" class="alert alert-danger" th:if="${#fields.hasAnyErrors()}">
+    <ul class="mb-0">
+      <li th:each="error : ${#fields.allErrors()}" th:text="${error}"></li>
+    </ul>
+  </div>
+</body>
+</html>
