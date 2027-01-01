@@ -4,32 +4,66 @@
 <head><title>Jarvis chat</title></head>
 <body>
 <section layout:fragment="content">
-  <div class="page-heading"><div><p class="eyebrow">Assistant</p><h1 th:text="#{chat.title}">Chat with Jarvis</h1></div></div>
+  <div class="page-heading">
+    <div>
+      <p class="eyebrow">Ask, record, understand</p>
+      <h1 th:text="#{chat.title}">Chat with Jarvis</h1>
+      <p class="text-body-secondary mb-0 chat-conversation-title" th:if="${conversation}"
+         th:text="${conversation.title}"></p>
+    </div>
+    <form method="post" th:action="@{/chat}">
+      <button class="btn btn-outline-primary" type="submit"><i class="bi bi-plus-lg" aria-hidden="true"></i> New chat</button>
+    </form>
+  </div>
+  <div class="alert alert-danger" role="alert" th:if="${error}" th:text="${error}"></div>
   <div class="chat-layout">
     <aside class="jarvis-card chat-list" aria-label="Conversations">
-      <h2 class="h5">Conversations</h2>
-      <a th:each="conversation : ${conversations}" class="conversation-link"
-         th:href="@{/chat/{id}(id=${conversation.id})}" th:text="${conversation.title}"></a>
+      <h2 class="h5">Recent chats</h2>
+      <nav class="conversation-list" aria-label="Your conversations">
+        <a th:each="item : ${conversations}" class="conversation-link"
+           th:classappend="${item.id == conversationId} ? ' active-conversation'"
+           th:href="@{/chat/{id}(id=${item.id})}" th:text="${item.title}"></a>
+      </nav>
+      <p class="small text-body-secondary mb-0" th:if="${#lists.isEmpty(conversations)}">
+        Start a new chat to get going.
+      </p>
     </aside>
-    <div class="jarvis-card chat-panel">
-      <div id="messages" class="chat-messages" aria-live="polite">
+    <section class="jarvis-card chat-panel" aria-label="Conversation">
+      <div id="messages" class="chat-messages" role="log" aria-live="polite" aria-relevant="additions text">
         <article th:each="message : ${messages}" class="chat-bubble"
                  th:classappend="${message.role == 'USER'} ? ' user-message' : ' assistant-message'">
           <div class="small text-body-secondary" th:text="${message.role == 'USER' ? 'You' : 'Jarvis'}"></div>
           <p class="mb-0 message-text" th:text="${message.content}"></p>
         </article>
-        <p class="text-body-secondary" th:if="${messages == null or #lists.isEmpty(messages)}">
-          Try asking “How much did I spend today?”
+        <p class="text-body-secondary chat-empty-state" th:if="${messages == null or #lists.isEmpty(messages)}">
+          Start with a question or record something. Jarvis can help with spending, income, and account balances.
         </p>
       </div>
-      <form th:if="${conversationId != null}" method="post"
-            th:action="@{/chat/{id}/messages(id=${conversationId})}" class="chat-compose">
-        <label class="visually-hidden" for="chatText">Message Jarvis</label>
-        <textarea class="form-control" id="chatText" name="text" rows="2" required
-                  placeholder="Message Jarvis" data-chat-input></textarea>
-        <button class="btn btn-primary" type="submit">Send</button>
-      </form>
-    </div>
+      <div class="chat-controls">
+        <div class="chat-suggestions chat-empty-state" th:if="${messages == null or #lists.isEmpty(messages)}"
+             aria-label="Suggested messages">
+          <button class="btn btn-sm btn-outline-secondary" type="button" data-chat-suggestion="I spent 250 on lunch">
+            I spent 250 on lunch
+          </button>
+          <button class="btn btn-sm btn-outline-secondary" type="button" data-chat-suggestion="How much did I spend this week?">
+            Spending this week
+          </button>
+          <button class="btn btn-sm btn-outline-secondary" type="button" data-chat-suggestion="What is my net worth?">
+            My net worth
+          </button>
+        </div>
+        <form th:if="${conversationId != null}" method="post"
+              th:action="@{/chat/{id}/messages/stream(id=${conversationId})}" class="chat-compose"
+              data-chat-form>
+          <label class="visually-hidden" for="chatText">Message Jarvis</label>
+          <textarea class="form-control" id="chatText" name="text" rows="2" required maxlength="4000"
+                    placeholder="Ask Jarvis or describe a transaction…" data-chat-input></textarea>
+          <button class="btn btn-primary" type="submit">
+            <i class="bi bi-send" aria-hidden="true"></i> Send
+          </button>
+        </form>
+      </div>
+    </section>
   </div>
 </section>
 </body>

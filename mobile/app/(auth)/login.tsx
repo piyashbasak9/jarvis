@@ -1,17 +1,10 @@
 import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { Button, Text } from 'react-native-paper';
-import { GoogleSignin, isSuccessResponse } from '@react-native-google-signin/google-signin';
 import { router } from 'expo-router';
 import { api } from '../../src/api/client';
 import type { TokenResponse } from '../../src/api/types';
 import { useAuthStore } from '../../src/store/authStore';
-
-GoogleSignin.configure({
-  webClientId: process.env.EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID,
-  iosClientId: process.env.EXPO_PUBLIC_GOOGLE_IOS_CLIENT_ID,
-  offlineAccess: false,
-});
 
 export default function LoginScreen() {
   const [busy, setBusy] = useState(false);
@@ -23,6 +16,14 @@ export default function LoginScreen() {
     setError('');
 
     try {
+      // The native module is unavailable in Expo Go. Load it only when needed
+      // so the login screen can still render in that environment.
+      const { GoogleSignin, isSuccessResponse } = await import('@react-native-google-signin/google-signin');
+      GoogleSignin.configure({
+        webClientId: process.env.EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID,
+        iosClientId: process.env.EXPO_PUBLIC_GOOGLE_IOS_CLIENT_ID,
+        offlineAccess: false,
+      });
       await GoogleSignin.hasPlayServices();
       const result = await GoogleSignin.signIn();
       if (!isSuccessResponse(result)) return;
@@ -39,7 +40,10 @@ export default function LoginScreen() {
       await setSession(response.data);
       router.replace('/(tabs)');
     } catch (e) {
-      setError(e instanceof Error ? e.message : 'Sign-in failed. Please try again.');
+      const message = e instanceof Error ? e.message : '';
+      setError(message.includes('RNGoogleSignin')
+        ? 'Google sign-in needs a native development build. Run npm run android in the mobile folder.'
+        : message || 'Sign-in failed. Please try again.');
     } finally {
       setBusy(false);
     }

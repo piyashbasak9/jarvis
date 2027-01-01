@@ -9,15 +9,31 @@
   <link rel="icon" th:href="@{/img/logo.svg}" type="image/svg+xml">
   <link rel="stylesheet" th:href="@{/webjars/bootstrap/5.3.3/css/bootstrap.min.css}">
   <link rel="stylesheet" th:href="@{/css/jarvis.css}">
+  <meta name="_csrf" th:content="${_csrf.token}">
+  <meta name="_csrf_header" th:content="${_csrf.headerName}">
+  <script async src="https://accounts.google.com/gsi/client"></script>
+  <script defer th:src="@{/js/google-login.js}"></script>
 </head>
 <body class="auth-shell">
   <main class="auth-card text-center">
     <span class="brand-mark mx-auto mb-3">J</span>
     <p class="eyebrow">Personal finance, in conversation</p>
     <h1 class="h2 mb-3">Welcome to Jarvis</h1>
-    <p class="text-body-secondary mb-0">
-      Sign in with Google from the Jarvis mobile app. Browser sign-in is not configured yet.
-    </p>
+    <p class="text-body-secondary">Sign in securely with your Google account.</p>
+    <div th:if="${!#strings.isEmpty(googleWebClientId)}">
+      <div id="g_id_onload"
+           th:attr="data-client_id=${googleWebClientId},data-callback='handleGoogleSignIn',data-auto_prompt='false'"></div>
+      <div class="g_id_signin d-flex justify-content-center"
+           data-type="standard" data-size="large" data-theme="filled_black"
+           data-text="continue_with" data-shape="rectangular" data-width="320"></div>
+    </div>
+    <div class="alert alert-warning mb-0" role="status"
+         th:if="${#strings.isEmpty(googleWebClientId)}">
+      Browser sign-in is not configured. Set <code>GOOGLE_WEB_CLIENT_ID</code> and include it in
+      <code>GOOGLE_CLIENT_IDS</code>, then restart the backend.
+    </div>
+    <p id="login-error" class="text-danger mt-3 mb-0" role="alert" hidden></p>
+    <p class="text-success mt-3 mb-0" th:if="${param.logout}">You have been signed out.</p>
   </main>
 </body>
 </html>

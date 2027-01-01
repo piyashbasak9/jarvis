@@ -4,15 +4,77 @@
 <head><title>Accounts</title></head>
 <body>
 <section layout:fragment="content">
-  <div class="page-heading"><div><p class="eyebrow">Balances</p><h1 th:text="#{accounts.title}">Accounts</h1></div></div>
-  <div class="card-grid" th:if="${accounts != null and !#lists.isEmpty(accounts)}">
-    <th:block th:each="account : ${accounts}">
-      <article th:replace="~{fragments/components :: accountCard(${account})}"></article>
-    </th:block>
+  <div class="page-heading">
+    <div><p class="eyebrow">Your money, in one place</p><h1 th:text="#{accounts.title}">Accounts</h1></div>
+    <a class="btn btn-outline-primary" th:href="@{/transactions/new}">Add a transaction</a>
   </div>
-  <th:block th:if="${accounts == null or #lists.isEmpty(accounts)}">
-    <div th:replace="~{fragments/components :: emptyState('No accounts yet', 'Tell Jarvis about your first account.')}"></div>
-  </th:block>
+  <div class="web-content-grid">
+    <section class="jarvis-card">
+      <h2 class="h5 mb-3">Add an account</h2>
+      <form method="post" th:action="@{/accounts}" th:object="${accountForm}" class="form-stack">
+        <div th:replace="~{fragments/components :: formErrors}"></div>
+        <div>
+          <label class="form-label" for="accountName">Account name</label>
+          <input class="form-control" id="accountName" th:field="*{name}" placeholder="e.g. DBBL Salary" required>
+          <div class="invalid-feedback d-block" th:errors="*{name}"></div>
+        </div>
+        <div>
+          <label class="form-label" for="accountType">Type</label>
+          <select class="form-select" id="accountType" th:field="*{type}">
+            <option value="BANK">Bank</option>
+            <option value="CASH">Cash</option>
+            <option value="MOBILE_WALLET">Mobile wallet</option>
+            <option value="CREDIT_CARD">Credit card</option>
+            <option value="SAVINGS">Savings</option>
+            <option value="OTHER">Other</option>
+          </select>
+        </div>
+        <div>
+          <label class="form-label" for="institution">Institution (optional)</label>
+          <input class="form-control" id="institution" th:field="*{institution}" placeholder="e.g. Dutch-Bangla Bank">
+        </div>
+        <div class="row g-3">
+          <div class="col-sm-6">
+            <label class="form-label" for="currency">Currency</label>
+            <input class="form-control text-uppercase" id="currency" th:field="*{currency}" maxlength="3" required>
+            <div class="invalid-feedback d-block" th:errors="*{currency}"></div>
+          </div>
+          <div class="col-sm-6">
+            <label class="form-label" for="openingBalance">Opening balance</label>
+            <input class="form-control" id="openingBalance" type="number" min="0" step="0.01"
+                   th:field="*{openingBalance}">
+          </div>
+        </div>
+        <button class="btn btn-primary" type="submit">Save account</button>
+      </form>
+    </section>
+
+    <section>
+      <h2 class="h5 mb-3">Your accounts <span class="text-body-secondary" th:text="|(${#lists.size(accounts)})|"></span></h2>
+      <div class="card-grid" th:if="${!#lists.isEmpty(accounts)}">
+        <article th:each="account : ${accounts}" class="jarvis-card">
+          <div class="d-flex justify-content-between align-items-start gap-2">
+            <div>
+              <h3 class="h5 mb-1" th:text="${account.name}"></h3>
+              <p class="text-body-secondary mb-2">
+                <span th:text="${#strings.replace(account.type, '_', ' ')}"></span>
+                <span th:if="${account.institution != null}" th:text="| · ${account.institution}|"></span>
+              </p>
+            </div>
+            <i class="bi bi-bank accent" aria-hidden="true"></i>
+          </div>
+          <div class="h4 accent mb-0" th:text="${@fmt.money(account.currentBalance, account.currency)}"></div>
+          <div class="small text-body-secondary mt-2"
+               th:text="|Opening balance: ${@fmt.money(account.openingBalance, account.currency)}|"></div>
+        </article>
+      </div>
+      <div class="empty-state" th:if="${#lists.isEmpty(accounts)}">
+        <i class="bi bi-bank" aria-hidden="true"></i>
+        <h3 class="h5">Add your first account</h3>
+        <p class="text-body-secondary mb-0">Create a bank, cash, or wallet account here, then record activity in the ledger or chat.</p>
+      </div>
+    </section>
+  </div>
 </section>
 </body>
 </html>

@@ -6,18 +6,18 @@ The web presentation lives inside the existing Spring Boot application under `co
 
 ## Current implementation
 
-The web layer contains a responsive layout, navigation, dashboard, account, ledger and chat templates, shared fragments, local styles and scripts, a money and date formatter, a transaction form, and a presentation adapter that calls the existing domain services. `/` and `/login` serve a public sign-in page; browser-based Google authentication is not configured, so users must currently sign in through the mobile app. The development profile defines a sample dashboard at `/web-preview`.
+The web layer contains a responsive layout, navigation, dashboard, account, ledger and chat templates, shared fragments, local styles and scripts, a money and date formatter, transaction and account forms, and presentation adapters that call existing domain services. `/` and `/login` serve Google Identity Services when `GOOGLE_WEB_CLIENT_ID` is configured. The browser exchanges the ID token with the existing auth service, then receives a server-side HttpOnly session. API requests remain stateless and require bearer tokens. Authenticated users can open the live dashboard at `/dashboard`, create accounts at `/accounts`, record and review transactions at `/transactions`, and use conversations at `/chat`; `/web-preview` remains a sample dashboard.
 
-The actual backend currently has `AgentService`, `AccountService`, `TransactionService` and `DashboardService`. The brief refers to `AgentOrchestrator`, action cards, streaming, wealth services, memory, settings and export features that are not present in the repository. The current transaction service supports creation, listing and deletion but has no edit or filtered export operation. The dashboard exposes a basic overview without category trends or budgets.
+The actual backend currently has `AgentService`, `AccountService`, `TransactionService` and `DashboardService`. The web chat streams assistant response content over Server-Sent Events and persists the final reply. The brief refers to `AgentOrchestrator`, action cards, wealth services, memory, settings and export features that are not present in the repository. The current transaction service supports creation, date-range listing and deletion but has no edit or filtered export operation. The dashboard exposes a basic overview without category trends or budgets. Navigation intentionally only links to implemented pages; wealth-management pages are not yet implemented.
 
 ## Remaining integration
 
-The sample dashboard uses illustrative values. The page templates and service adapter are not yet connected to authenticated web page routes. Google web login, session handling, the web identity integration and the associated security configuration are not implemented. The existing API configuration is unchanged.
+The sample dashboard at `/web-preview` uses illustrative values. Browser sessions and their HttpOnly cookies last up to 30 days, including across browser restarts; restarting the backend still clears in-memory sessions. HTTPS deployments must set `SESSION_COOKIE_SECURE=true`. The Web client ID must also be included in `GOOGLE_CLIENT_IDS` so the backend verifier accepts it.
 
-The full ledger forms, chat submission routes, wealth pages, settings, streaming and complete translations remain to be integrated. Assistant content is displayed as escaped text in the chat template. The web feature cannot yet be considered ready for personal finance use.
+Chat messages use the existing agent service and are displayed as escaped text. The chat page supports creating and switching conversations and shows streamed model output, but it does not yet show action cards or confirmations. Wealth pages, mobile streaming and complete translations remain to be integrated.
 
 ## Verification
 
 The backend compiled and seven Maven tests passed, including a dashboard template rendering test. The pinned WebJar assets were found in their resolved JARs. A temporary PostgreSQL 16 instance was used to start the application successfully after aligning fixed-width column mappings with the existing schema.
 
-Web MVC tests confirm that `/` and `/login` render the public sign-in page and that the local CSS asset can be loaded without authentication. Browser sign-in and authenticated web flows remain unimplemented. Responsive layout checks at the requested viewport widths are still outstanding.
+Web MVC tests cover public login rendering, session creation, authenticated dashboard access, and isolation of the stateless API from browser sessions. Browser sign-in requires the Web OAuth client's authorized JavaScript origin to include the exact site origin. Responsive layout checks at the requested viewport widths are still outstanding.

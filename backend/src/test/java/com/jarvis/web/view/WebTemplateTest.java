@@ -16,6 +16,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
 import org.springframework.context.annotation.Import;
 import org.springframework.context.support.StaticApplicationContext;
+import org.springframework.test.context.TestPropertySource;
 import org.springframework.mock.web.MockHttpServletRequest;
 import org.springframework.mock.web.MockHttpServletResponse;
 import org.springframework.mock.web.MockServletContext;
@@ -29,10 +30,12 @@ import org.thymeleaf.web.servlet.JakartaServletWebApplication;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.header;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 @WebMvcTest(LoginPageController.class)
 @Import(SecurityConfig.class)
+@TestPropertySource(properties = "GOOGLE_WEB_CLIENT_ID=test-web-client-id")
 class WebTemplateTest {
     @Autowired
     private MockMvc mockMvc;
@@ -44,9 +47,13 @@ class WebTemplateTest {
                 .andExpect(content().string(org.hamcrest.Matchers.containsString("Welcome to Jarvis")));
         mockMvc.perform(get("/login"))
                 .andExpect(status().isOk())
-                .andExpect(content().string(org.hamcrest.Matchers.containsString("Welcome to Jarvis")));
+                .andExpect(content().string(org.hamcrest.Matchers.containsString("Welcome to Jarvis")))
+                .andExpect(content().string(org.hamcrest.Matchers.containsString("test-web-client-id")));
         mockMvc.perform(get("/css/jarvis.css"))
                 .andExpect(status().isOk());
+        mockMvc.perform(get("/dashboard"))
+                .andExpect(status().is3xxRedirection())
+                .andExpect(header().string("Location", org.hamcrest.Matchers.endsWith("/login")));
     }
 
     @Test
@@ -84,6 +91,7 @@ class WebTemplateTest {
                     new ThymeleafEvaluationContext(application, null));
             context.setVariable("overview", overview);
             context.setVariable("timezone", "Asia/Dhaka");
+            context.setVariable("hasAccounts", true);
 
             String html = engine.process("pages/dashboard", context);
             assertTrue(html.contains("৳1,50,000"));

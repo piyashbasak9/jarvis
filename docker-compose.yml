@@ -20,6 +20,10 @@ services:
       DB_URL: jdbc:postgresql://postgres:5432/${POSTGRES_DB:-jarvis}
       DB_USERNAME: ${POSTGRES_USER:-jarvis}
       DB_PASSWORD: ${POSTGRES_PASSWORD:-jarvis_dev}
+      GOOGLE_CLIENT_IDS: ${GOOGLE_CLIENT_IDS:-}
+      GOOGLE_WEB_CLIENT_ID: ${GOOGLE_WEB_CLIENT_ID:-}
+      JARVIS_ALLOWED_EMAILS: ${JARVIS_ALLOWED_EMAILS:-}
+      SESSION_COOKIE_SECURE: ${SESSION_COOKIE_SECURE:-false}
       OPENAI_BASE_URL: ${OPENAI_BASE_URL:-https://api.openai.com}
       OPENAI_API_KEY: ${OPENAI_API_KEY:-local-placeholder-not-a-real-key}
       OPENAI_MODEL: ${OPENAI_MODEL:-gpt-5.4-mini}

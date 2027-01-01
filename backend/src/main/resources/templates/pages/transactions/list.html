@@ -18,12 +18,43 @@
       <input class="form-control" id="to" name="to" type="date" th:value="${to}">
     </div>
     <button class="btn btn-outline-primary" type="submit">Filter</button>
+    <a class="btn btn-link" th:href="@{/transactions}">Clear</a>
   </form>
-  <div class="jarvis-card mt-3" th:if="${transactionPage != null}">
-    <th:block th:each="tx : ${transactionPage.content}">
-      <div th:replace="~{fragments/components :: transactionRow(${tx}, ${timezone})}"></div>
-    </th:block>
-    <p class="text-body-secondary" th:if="${transactionPage.empty}">No matching transactions.</p>
+  <div class="alert alert-danger mt-3" role="alert" th:if="${error}" th:text="${error}"></div>
+  <section class="jarvis-card mt-3" th:if="${transactionPage != null}">
+    <div class="ledger-row ledger-heading">
+      <span>Transaction</span><span>Type</span><span class="text-end">Amount</span><span></span>
+    </div>
+    <div class="ledger-row" th:each="tx : ${transactionPage.content}">
+      <div>
+        <strong th:text="${tx.payee != null and !#strings.isEmpty(tx.payee) ? tx.payee : tx.type}"></strong>
+        <div class="small text-body-secondary" th:text="${@fmt.date(tx.occurredAt, timezone)}"></div>
+        <div class="small text-body-secondary" th:if="${tx.note}" th:text="${tx.note}"></div>
+      </div>
+      <span class="ledger-type badge text-bg-secondary" th:text="${tx.type}"></span>
+      <strong class="text-end" th:classappend="${tx.type == 'INCOME'} ? 'text-success' : ''"
+              th:text="${@fmt.money(tx.amount, tx.currency)}"></strong>
+      <form method="post" th:action="@{/transactions/{id}/delete(id=${tx.id})}"
+            onsubmit="return confirm('Delete this transaction? Its balance changes will be reversed.');">
+        <button class="btn btn-sm btn-outline-danger" type="submit" aria-label="Delete transaction">
+          <i class="bi bi-trash" aria-hidden="true"></i>
+        </button>
+      </form>
+    </div>
+    <p class="text-body-secondary text-center py-4 mb-0" th:if="${transactionPage.empty}">
+      No transactions in this date range. <a th:href="@{/transactions/new}">Add your first transaction</a>.
+    </p>
+    <nav class="d-flex align-items-center justify-content-between mt-3" aria-label="Transaction pages"
+         th:if="${transactionPage.totalPages > 1}">
+      <a class="btn btn-outline-secondary btn-sm"
+         th:classappend="${transactionPage.first} ? 'disabled'"
+         th:href="@{/transactions(from=${from},to=${to},page=${transactionPage.number - 1})}">Previous</a>
+      <span class="small text-body-secondary"
+            th:text="|Page ${transactionPage.number + 1} of ${transactionPage.totalPages}|"></span>
+      <a class="btn btn-outline-secondary btn-sm"
+         th:classappend="${transactionPage.last} ? 'disabled'"
+         th:href="@{/transactions(from=${from},to=${to},page=${transactionPage.number + 1})}">Next</a>
+    </nav>
   </div>
 </section>
 </body>

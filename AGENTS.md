@@ -18,7 +18,7 @@ Read this whole document before writing code. Build **milestone by milestone** (
 ## 2. Tech Stack (use these)
 
 ### Backend (`/backend`)
-- Java 21, Spring Boot 3.x (latest stable), Maven
+- Java 25, Spring Boot 3.x (latest stable), Maven
 - Spring Web, Spring Security (OAuth2 Resource Server validating our own JWT), Spring Data JPA, Bean Validation, Actuator
 - PostgreSQL 16, Flyway migrations, `pg_trgm` extension for fuzzy name matching
 - Google ID token verification with `com.google.api-client` `GoogleIdTokenVerifier`
@@ -256,7 +256,7 @@ Every tool gets the userId from a request-scoped context. **The userId is never 
 - No TODO placeholders for core features. Keep methods small and readable. Document important decisions in `docs/`.
 
 ## 10. README must include
-1. Prerequisites (Java 21, Node LTS, Docker, Android Studio/Xcode, EAS CLI)
+1. Prerequisites (Java 25, Node LTS, Docker, Android Studio/Xcode, EAS CLI)
 2. **Google Cloud setup:** create the OAuth consent screen, then OAuth client IDs: **Web** (used as `webClientId` and as the audience), **Android** (package name + SHA-1 of the debug/release keystore) and **iOS** (bundle ID + reversed client ID URL scheme)
 3. OpenAI API key setup
 4. `docker compose up -d` → run the backend (`./mvnw spring-boot:run -Dspring-boot.run.profiles=dev`)

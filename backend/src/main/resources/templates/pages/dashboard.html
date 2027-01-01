@@ -13,6 +13,13 @@
   </div>
 
   <div th:if="${overview != null}" class="dashboard-grid">
+    <article class="jarvis-card wide-card" th:if="${!hasAccounts}">
+      <p class="eyebrow">Get started</p>
+      <h2 class="h4">Add your first account</h2>
+      <p class="text-body-secondary">Add a bank account, cash wallet, or bKash balance so Jarvis can track your money.</p>
+      <a class="btn btn-primary" th:href="@{/accounts}">Set up accounts</a>
+      <a class="btn btn-link" th:href="@{/chat}">Or tell Jarvis in chat</a>
+    </article>
     <article class="jarvis-card net-worth">
       <p class="eyebrow">Net worth</p>
       <div class="display-5 accent" th:text="${@fmt.money(overview.netWorth, overview.currency)}"></div>
